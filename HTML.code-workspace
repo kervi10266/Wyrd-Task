@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../HTML"
+		},
+		{
+			"name": "Wyrd-Task",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Wyrd-Task"
+	}
+}

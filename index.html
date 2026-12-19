@@ -1,58 +1,244 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All work</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
 
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
+  <div class="layout">
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
-    </nav>
-  </aside>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
-    </header>
+      <div class="logo">
+        <div class="logo-box">A</div>
+        <h2>All work</h2>
+      </div>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+      <div class="workspace">
+        <p>WORKSPACE</p>
+        <h3>Production Studio</h3>
+      </div>
 
-  <script type="module" src="app.js"></script>
+      <div class="nav-section">
+        <p class="nav-heading">WORKSPACE</p>
+        <a href="#" class="nav-link active">
+          <span>▦</span> All work
+          <span class="nav-count" id="work-nav-count">0</span>
+        </a>
+        <a href="#" class="nav-link">
+          <span>◷</span> My tasks
+        </a>
+      </div>
+
+      <div class="nav-section">
+        <p class="nav-heading">CLIENTS</p>
+        <div id="client-links"></div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">RM</div>
+          <div>
+            <h4>Riya Menon</h4>
+            <p>Producer</p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb">Workspace / Production</p>
+          <h2>All work</h2>
+        </div>
+
+        <div class="topbar-right">
+          <p id="today-date"></p>
+
+          <button id="theme-toggle" class="theme-toggle">
+            ☀ <span id="theme-label">Light mode</span>
+          </button>
+
+          <button class="menu-button" id="menu-toggle">☰</button>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <div class="page-heading">
+          <div>
+            <h1>All work</h1>
+            <p id="subtitle">Manage all production tasks in one place.</p>
+          </div>
+
+          <select id="data-mode">
+            <option value="normal">Normal data</option>
+            <option value="empty">Empty state</option>
+            <option value="overloaded">Overloaded data</option>
+          </select>
+        </div>
+
+        <!-- Summary cards -->
+        <section class="stats">
+
+          <div class="stat-card">
+            <p>Overdue</p>
+            <h2 id="overdue-count">0</h2>
+            <span>Past due date</span>
+          </div>
+
+          <div class="stat-card">
+            <p>Blocked</p>
+            <h2 id="blocked-count">0</h2>
+            <span>Needs resolution</span>
+          </div>
+
+          <div class="stat-card">
+            <p>In Progress</p>
+            <h2 id="progress-count">0</h2>
+            <span>Currently active</span>
+          </div>
+
+          <div class="stat-card">
+            <p>Completed</p>
+            <h2 id="completed-count">0</h2>
+            <span>Finished tasks</span>
+          </div>
+
+        </section>
+
+        <!-- Attention section -->
+        <section class="panel attention-panel">
+
+          <div class="section-heading">
+            <div>
+              <h2>Needs your attention</h2>
+              <p>Tasks that need attention first.</p>
+            </div>
+            <span id="attention-count" class="small-count">0 tasks</span>
+          </div>
+
+          <div id="attention-list" class="attention-list"></div>
+
+        </section>
+
+        <!-- Filters -->
+        <section class="panel work-panel">
+
+          <div class="section-heading">
+            <div>
+              <h2>All tasks</h2>
+              <p>View and manage all production work.</p>
+            </div>
+            <span id="result-count" class="small-count">0 tasks</span>
+          </div>
+
+          <div class="filters">
+
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search tasks..."
+            >
+
+            <select id="client-filter">
+              <option value="all">All clients</option>
+            </select>
+
+            <select id="status-filter">
+              <option value="all">All status</option>
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="client_review">Client review</option>
+              <option value="blocked">Blocked</option>
+              <option value="done">Done</option>
+            </select>
+
+            <select id="priority-filter">
+              <option value="all">All priority</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="normal">Normal</option>
+              <option value="low">Low</option>
+            </select>
+
+            <button id="clear-filters">Clear</button>
+
+          </div>
+
+          <!-- Table -->
+          <div class="table-wrap">
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Client</th>
+                  <th>Status</th>
+                  <th>Priority</th>
+                  <th>Owner</th>
+                  <th>Due date</th>
+                </tr>
+              </thead>
+
+              <tbody id="rows"></tbody>
+            </table>
+
+            <div id="empty-state" class="empty-state">
+              <h3>No tasks found</h3>
+              <p>Try changing your filters or search.</p>
+              <button id="empty-reset">Clear filters</button>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Bottom sections -->
+        <div class="bottom-grid">
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>Upcoming deadlines</h2>
+                <p>Tasks due soon.</p>
+              </div>
+            </div>
+
+            <div id="deadline-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <div>
+                <h2>Team workload</h2>
+                <p>Unfinished tasks by owner.</p>
+              </div>
+            </div>
+
+            <div id="team-list"></div>
+          </section>
+
+        </div>
+
+        <footer>
+          All work · Production workspace
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="mobile-overlay"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
