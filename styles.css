@@ -308,6 +308,84 @@ nav a span {
     font-size: 10px;
     color: #898575;
 }
+/* Needs Attention Section */
+
+.attention-section {
+    margin-top: 35px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: normal;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-size: 11px;
+    color: #898575;
+}
+
+/* Attention List */
+
+.attention-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.attention-card {
+    background-color: #F8F6EE;
+    border: 1px solid #DCD7C7;
+    padding: 18px;
+    transition: 0.2s;
+    border-radius: 15px;
+}
+
+.attention-card:hover {
+    transform: translateY(-3px);
+}
+
+.attention-card h3 {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: normal;
+    margin: 12px 0 8px;
+}
+
+.attention-meta {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    color: #898575;
+}
+
+/* Status Labels */
+
+.attention-type {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #A64F3D;
+}
+
+.blocked-card .attention-type {
+    color: #A77B35;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .attention-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
 
 /* Card Colors */
 
@@ -343,4 +421,55 @@ nav a span {
         padding: 15px;
     }
 
+}
+/* All Jobs Section */
+
+.jobs-section {
+    margin-top: 40px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: #F8F6EE;
+    border: 1px solid #DCD7C7;
+    outline: none;
+    font-size: 12px;
+    color: #29271F;
+}
+
+#search-input:focus {
+    border-color: #A77B35;
+}
+
+.jobs-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.job-card {
+    background: #F8F6EE;
+    border: 1px solid #DCD7C7;
+    padding: 18px;
+}
+
+.job-card h3 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.job-card p {
+    font-size: 11px;
+    color: #898575;
+    margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+    .jobs-list {
+        grid-template-columns: 1fr;
+    }
 }
