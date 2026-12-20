@@ -16,50 +16,144 @@
     <div class="container">
 
         <!-- Sidebar -->
-        <aside class="sidebar">
+        
+<aside class="sidebar">
 
-            <div class="logo">
-                <h2>W.</h2>
-                <span>Workspace</span>
-            </div>
+    <!-- Logo -->
+    <div class="logo">
+        <h2>Workspace</h2>
+    </div>
 
-            <p class="menu-title">WORKSPACE</p>
+    <!-- Introduction -->
+    <div class="sidebar-section">
 
-            <nav>
-                <a href="#" class="active">
-                    <span>▦</span>
-                    All Work
-                </a>
+        <p class="menu-title">INTRODUCTION</p>
 
-                <a href="#">
-                    <span>◷</span>
-                    Needs Attention
-                </a>
+        <nav>
+            <a href="#" class="active">All work</a>
+            <a href="#">Reports</a>
+            <a href="#">Post</a>
+            <a href="#">Deliveries</a>
+        </nav>
 
-                <a href="#">
-                    <span>✓</span>
-                    My Tasks
-                </a>
-            </nav>
+    </div>
 
-            <div class="sidebar-bottom">
-                <p>Work smarter, not harder.</p>
-            </div>
 
-        </aside>
+    <!-- Clients -->
+    <div class="sidebar-section">
+
+        <p class="menu-title">CLIENTS</p>
+
+        <nav>
+            <a href="#">Sunrise Foods</a>
+            <a href="#">Kestrel Motors</a>
+            <a href="#">Bloom Skincare</a>
+            <a href="#">Northwind Telecom</a>
+            <a href="#">Halo Jewellers</a>
+        </nav>
+
+    </div>
+
+
+    <!-- Internal -->
+    <div class="sidebar-section">
+
+        <p class="menu-title">INTERNAL</p>
+
+        <nav>
+            <a href="#">Admin</a>
+            <a href="#">Hiring</a>
+        </nav>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="sidebar-bottom">
+        Work smarter, not harder.
+    </div>
+
+</aside>
+
 
 
         <!-- Main Content -->
-        <main class="main-content">
+        
+<main class="main-content">
 
-            <h1>All Work</h1>
+    <!-- Top Navbar -->
+    <header class="topbar">
 
-            <p>
-                Welcome to your workspace.
-                Manage all your jobs in one place.
+        <div class="breadcrumb">
+            Workspace <span>/</span> All work
+        </div>
+
+        <div class="topbar-right">
+            <span>20 Dec 2026</span>
+        </div>
+
+    </header>
+
+
+    <!-- Page Heading -->
+    <section class="page-heading">
+
+        <div>
+            <p class="page-label">PROJECT OVERVIEW</p>
+
+            <h1>All work</h1>
+
+            <p class="page-subtitle">
+                50 jobs across 5 clients
             </p>
+        </div>
 
-        </main>
+    </section>
+
+
+    <!-- Dashboard Content -->
+    
+<section class="dashboard-content">
+
+    <div class="stats-grid">
+
+        <!-- Total Jobs -->
+        <div class="stat-card">
+            <p class="stat-title">TOTAL JOBS</p>
+            <h2 id="total-count">0</h2>
+            <p class="stat-description">Across all clients</p>
+        </div>
+
+
+        <!-- Overdue Jobs -->
+        <div class="stat-card">
+            <p class="stat-title overdue-text">OVERDUE</p>
+            <h2 id="overdue-count">0</h2>
+            <p class="stat-description">Past due date</p>
+        </div>
+
+
+        <!-- Blocked Jobs -->
+        <div class="stat-card">
+            <p class="stat-title blocked-text">BLOCKED</p>
+            <h2 id="blocked-count">0</h2>
+            <p class="stat-description">Needs attention</p>
+        </div>
+
+
+        <!-- In Progress -->
+        <div class="stat-card">
+            <p class="stat-title progress-text">IN PROGRESS</p>
+            <h2 id="progress-count">0</h2>
+            <p class="stat-description">Currently active</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
 
     </div>
 
