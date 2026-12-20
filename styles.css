@@ -472,4 +472,41 @@ nav a span {
     .jobs-list {
         grid-template-columns: 1fr;
     }
+}/* Status Filter */
+
+.filter-section {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-section label {
+    font-size: 11px;
+    color: #898575;
+}
+
+#status-filter {
+    padding: 10px;
+    background: #F8F6EE;
+    border: 1px solid #DCD7C7;
+    color: #29271F;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+#status-filter:focus {
+    border-color: #A77B35;
+}
+
+@media (max-width: 600px) {
+    .filter-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #status-filter {
+        width: 100%;
+    }
 }

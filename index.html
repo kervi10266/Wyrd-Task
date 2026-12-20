@@ -178,7 +178,21 @@
         id="search-input"
         placeholder="Search jobs, clients or brands..."
     >
+   <!-- Status Filter -->
+<div class="filter-section">
 
+    <label for="status-filter">Filter by status:</label>
+
+    <select id="status-filter">
+        <option value="all">All Jobs</option>
+        <option value="todo">To Do</option>
+        <option value="in_progress">In Progress</option>
+        <option value="client_review">Client Review</option>
+        <option value="blocked">Blocked</option>
+        <option value="done">Done</option>
+    </select>
+
+</div>
     <div id="jobs-list" class="jobs-list">
         <!-- Jobs will appear here -->
     </div>
