@@ -5,10 +5,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Work Tracker</title>
-
+    <title>Work Tracker Dashboard</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
 </head>
 
 <body>
@@ -16,197 +15,194 @@
     <div class="container">
 
         <!-- Sidebar -->
-        
-<aside class="sidebar">
+        <aside class="sidebar">
 
-    <!-- Logo -->
-    <div class="logo">
-        <h2>Workspace</h2>
-    </div>
+            <div class="logo">
+                <h2>Studio.</h2>
+                <p>WORKSPACE</p>
+            </div>
 
-    <!-- Introduction -->
-    <div class="sidebar-section">
+            <div class="sidebar-section">
+                <h4>INTRODUCTION</h4>
+                <a href="#" class="active">All work</a>
+                <a href="#">Reports</a>
+                <a href="#">Post</a>
+                <a href="#">Deliveries</a>
+            </div>
 
-        <p class="menu-title">INTRODUCTION</p>
+            <div class="sidebar-section">
+                <h4>CLIENTS</h4>
+                <a href="#">Sunrise Foods</a>
+                <a href="#">Kestrel Motors</a>
+                <a href="#">Bloom Skincare</a>
+                <a href="#">Northwind Telecom</a>
+                <a href="#">Halo Jewellers</a>
+            </div>
 
-        <nav>
-            <a href="#" class="active">All work</a>
-            <a href="#">Reports</a>
-            <a href="#">Post</a>
-            <a href="#">Deliveries</a>
-        </nav>
+            <div class="sidebar-section">
+                <h4>INTERNAL</h4>
+                <a href="#">Admin</a>
+                <a href="#">Hiring</a>
+            </div>
 
-    </div>
+            <div class="sidebar-bottom">
+                <p>Work Tracker</p>
+                <span>Studio Workspace</span>
+            </div>
 
-
-    <!-- Clients -->
-    <div class="sidebar-section">
-
-        <p class="menu-title">CLIENTS</p>
-
-        <nav>
-            <a href="#">Sunrise Foods</a>
-            <a href="#">Kestrel Motors</a>
-            <a href="#">Bloom Skincare</a>
-            <a href="#">Northwind Telecom</a>
-            <a href="#">Halo Jewellers</a>
-        </nav>
-
-    </div>
-
-
-    <!-- Internal -->
-    <div class="sidebar-section">
-
-        <p class="menu-title">INTERNAL</p>
-
-        <nav>
-            <a href="#">Admin</a>
-            <a href="#">Hiring</a>
-        </nav>
-
-    </div>
-
-    <!-- Bottom -->
-    <div class="sidebar-bottom">
-        Work smarter, not harder.
-    </div>
-
-</aside>
-
+        </aside>
 
 
         <!-- Main Content -->
-        
-<main class="main-content">
+        <main class="main-content">
 
-    <!-- Top Navbar -->
-    <header class="topbar">
+            <!-- Topbar -->
+            <header class="topbar">
 
-        <div class="breadcrumb">
-            Workspace <span>/</span> All work
-        </div>
+                <p>Workspace / All work</p>
 
-        <div class="topbar-right">
-            <span>20 Dec 2026</span>
-        </div>
+                <button id="theme-toggle" class="theme-toggle">
+                    🌙 Dark Mode
+                </button>
 
-    </header>
+            </header>
 
 
-    <!-- Page Heading -->
-    <section class="page-heading">
+            <!-- Page Heading -->
+            <section class="page-heading">
 
-        <div>
-            <p class="page-label">PROJECT OVERVIEW</p>
+                <div>
+                    <p class="eyebrow">PROJECT OVERVIEW</p>
+                    <h1>All work</h1>
+                    <p class="page-description">
+                        Manage your projects and keep track of your work.
+                    </p>
+                </div>
 
-            <h1>All work</h1>
-
-            <p class="page-subtitle">
-                50 jobs across 5 clients
-            </p>
-        </div>
-
-    </section>
+            </section>
 
 
-    <!-- Dashboard Content -->
-    
-<section class="dashboard-content">
+            <!-- Dashboard -->
+            <section class="dashboard-content">
 
-    <div class="stats-grid">
+                <!-- Statistics -->
+                <div class="stats-grid">
 
-        <!-- Total Jobs -->
-        <div class="stat-card">
-            <p class="stat-title">TOTAL JOBS</p>
-            <h2 id="total-count">0</h2>
-            <p class="stat-description">Across all clients</p>
-        </div>
+                    <div class="stat-card">
+                        <p>Total Jobs</p>
+                        <h2 id="total-count">0</h2>
+                        <span>All projects</span>
+                    </div>
+
+                    <div class="stat-card overdue-stat">
+                        <p>Overdue</p>
+                        <h2 id="overdue-count">0</h2>
+                        <span>Needs attention</span>
+                    </div>
+
+                    <div class="stat-card blocked-stat">
+                        <p>Blocked</p>
+                        <h2 id="blocked-count">0</h2>
+                        <span>Waiting for action</span>
+                    </div>
+
+                    <div class="stat-card progress-stat">
+                        <p>In Progress</p>
+                        <h2 id="progress-count">0</h2>
+                        <span>Currently active</span>
+                    </div>
+
+                </div>
 
 
-        <!-- Overdue Jobs -->
-        <div class="stat-card">
-            <p class="stat-title overdue-text">OVERDUE</p>
-            <h2 id="overdue-count">0</h2>
-            <p class="stat-description">Past due date</p>
-        </div>
+                <!-- Needs Attention -->
+                <section class="attention-section">
+
+                    <div class="section-heading">
+                        <h2>Needs attention</h2>
+                        <p>Jobs that need your attention first</p>
+                    </div>
+
+                    <div id="attention-list" class="attention-list">
+                        <p>Loading jobs...</p>
+                    </div>
+
+                </section>
 
 
-        <!-- Blocked Jobs -->
-        <div class="stat-card">
-            <p class="stat-title blocked-text">BLOCKED</p>
-            <h2 id="blocked-count">0</h2>
-            <p class="stat-description">Needs attention</p>
-        </div>
+                <!-- All Jobs -->
+                <section class="jobs-section">
+
+                    <div class="section-heading">
+                        <h2>All jobs</h2>
+                        <p>Explore and manage all your work</p>
+                    </div>
 
 
-        <!-- In Progress -->
-        <div class="stat-card">
-            <p class="stat-title progress-text">IN PROGRESS</p>
-            <h2 id="progress-count">0</h2>
-            <p class="stat-description">Currently active</p>
-        </div>
+                    <!-- Search -->
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Search jobs, clients or brands..."
+                    >
+
+
+                    <!-- Filters -->
+                    <div class="controls">
+
+                        <div class="filter-section">
+                            <label for="status-filter">Status</label>
+
+                            <select id="status-filter">
+                                <option value="all">All Jobs</option>
+                                <option value="todo">To Do</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="client_review">Client Review</option>
+                                <option value="blocked">Blocked</option>
+                                <option value="done">Done</option>
+                            </select>
+                        </div>
+
+
+                        <div class="filter-section">
+                            <label for="priority-filter">Priority</label>
+
+                            <select id="priority-filter">
+                                <option value="all">All Priorities</option>
+                                <option value="urgent">Urgent</option>
+                                <option value="high">High</option>
+                                <option value="normal">Normal</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+
+
+                        <div class="filter-section">
+                            <label for="sort-filter">Sort by</label>
+
+                            <select id="sort-filter">
+                                <option value="default">Default</option>
+                                <option value="priority">Priority</option>
+                                <option value="due-asc">Nearest Due Date</option>
+                                <option value="due-desc">Latest Due Date</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Jobs List -->
+                    <div id="jobs-list" class="jobs-list">
+                        <p>Loading jobs...</p>
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
 
     </div>
-    
- <!-- Needs Attention -->
-
- <div class="attention-section">
-
-    <div class="section-heading">
-        <h2>Needs attention</h2>
-        <p>Jobs that need your attention first</p>
-    </div>
-
-    <div id="attention-list" class="attention-list">
-
-        <!-- JavaScript will show jobs here -->
-
-    </div>
-
- </div>
-<!-- All Jobs Section -->
-<div class="jobs-section">
-
-    <div class="section-heading">
-        <h2>All jobs</h2>
-        <p>Explore all your work</p>
-    </div>
-
-    <input
-        type="text"
-        id="search-input"
-        placeholder="Search jobs, clients or brands..."
-    >
-   <!-- Status Filter -->
-<div class="filter-section">
-
-    <label for="status-filter">Filter by status:</label>
-
-    <select id="status-filter">
-        <option value="all">All Jobs</option>
-        <option value="todo">To Do</option>
-        <option value="in_progress">In Progress</option>
-        <option value="client_review">Client Review</option>
-        <option value="blocked">Blocked</option>
-        <option value="done">Done</option>
-    </select>
-
-</div>
-    <div id="jobs-list" class="jobs-list">
-        <!-- Jobs will appear here -->
-    </div>
-
-</div>
-</section>
-
-
-</main>
-
-
-    </div>
-
-    <script src="app.js"></script>
 
 </body>
 </html>

@@ -2,6 +2,7 @@
 let workItems = [];
 let today = "";
 
+
 // Load company data
 async function loadData() {
 
@@ -18,56 +19,19 @@ async function loadData() {
         workItems = data.items;
         today = data.today;
 
-        console.log(workItems);
-        console.log(today);
-
         updateStats();
 
     } catch (error) {
 
         console.log("Error loading data:", error);
 
+        document.getElementById("attention-list").innerHTML =
+            '<p class="empty-message">Unable to load jobs.</p>';
+
+        document.getElementById("jobs-list").innerHTML =
+            '<p class="empty-message">Please check your data file and server.</p>';
+
     }
-
-}
-
-
-// Calculate statistics
-function updateStats() {
-
-    // Total jobs
-    const totalJobs = workItems.length;
-
-    // Overdue jobs
-    const overdueJobs = workItems.filter(job => {
-        return job.due < today && job.status !== "done";
-    });
-
-    // Blocked jobs
-    const blockedJobs = workItems.filter(job => {
-        return job.status === "blocked";
-    });
-
-    // In progress jobs
-    const progressJobs = workItems.filter(job => {
-        return job.status === "in_progress";
-    });
-
-    // Show numbers in HTML
-    document.getElementById("total-count").textContent = totalJobs;
-
-    document.getElementById("overdue-count").textContent =
-        overdueJobs.length;
-
-    document.getElementById("blocked-count").textContent =
-        blockedJobs.length;
-
-    document.getElementById("progress-count").textContent =
-        progressJobs.length;
-
-    // Update other sections
-    showAttentionJobs();
-    renderJobs();
 
 }
 
@@ -80,44 +44,77 @@ function isOverdue(job) {
 }
 
 
-// Show attention jobs
-function showAttentionJobs() {
+// Calculate statistics
+function updateStats() {
 
-    const attentionList = document.getElementById("attention-list");
+    const totalJobs = workItems.length;
 
-    // Find overdue jobs
-    const overdueJobs = workItems.filter(job => {
-        return isOverdue(job);
-    });
+    const overdueJobs = workItems.filter(job => isOverdue(job));
 
-    // Find blocked jobs
     const blockedJobs = workItems.filter(job => {
         return job.status === "blocked";
     });
 
-    // Combine both lists
-    const attentionJobs = [...overdueJobs, ...blockedJobs];
+    const progressJobs = workItems.filter(job => {
+        return job.status === "in_progress";
+    });
 
-    // Show message if no jobs found
+    document.getElementById("total-count").textContent = totalJobs;
+
+    document.getElementById("overdue-count").textContent =
+        overdueJobs.length;
+
+    document.getElementById("blocked-count").textContent =
+        blockedJobs.length;
+
+    document.getElementById("progress-count").textContent =
+        progressJobs.length;
+
+    showAttentionJobs();
+
+    renderJobs();
+
+}
+
+
+// Show overdue and blocked jobs
+function showAttentionJobs() {
+
+    const attentionList = document.getElementById("attention-list");
+
+    // Combine overdue and blocked jobs without duplicates
+    const attentionJobs = workItems.filter(job => {
+        return isOverdue(job) || job.status === "blocked";
+    });
+
     if (attentionJobs.length === 0) {
 
-        attentionList.innerHTML = "<p>Nothing needs attention right now.</p>";
+        attentionList.innerHTML =
+            '<p class="empty-message">Nothing needs attention right now.</p>';
 
         return;
 
     }
 
-    // Display jobs
     attentionList.innerHTML = attentionJobs.map(job => {
 
         const overdue = isOverdue(job);
+        const blocked = job.status === "blocked";
+
+        let label = "";
+
+        if (overdue && blocked) {
+            label = "OVERDUE · BLOCKED";
+        } else if (overdue) {
+            label = "OVERDUE";
+        } else {
+            label = "BLOCKED";
+        }
 
         return `
-            <div class="attention-card ${overdue ? "" : "blocked-card"}">
+            <div class="attention-card ${blocked ? "blocked-card" : ""}">
 
-                <span class="attention-type">
-                    ${overdue ? "OVERDUE" : "BLOCKED"}
-                </span>
+                <span class="attention-type">${label}</span>
 
                 <h3>${job.title}</h3>
 
@@ -133,42 +130,87 @@ function showAttentionJobs() {
 }
 
 
-// Show all jobs and search jobs
+// Show all jobs, search, filter and sort
 function renderJobs() {
 
     const jobsList = document.getElementById("jobs-list");
 
-    const searchInput = document.getElementById("search-input");
-
-    const searchText = searchInput.value.toLowerCase().trim();
+    const searchText = document.getElementById("search-input")
+        .value.toLowerCase().trim();
 
     const statusFilter = document.getElementById("status-filter").value;
 
-    // Filter jobs
-  const filteredJobs = workItems.filter(job => {
+    const priorityFilter = document.getElementById("priority-filter").value;
 
-    const matchesSearch =
-        job.title.toLowerCase().includes(searchText) ||
-        job.client.toLowerCase().includes(searchText) ||
-        job.brand.toLowerCase().includes(searchText);
+    const sortFilter = document.getElementById("sort-filter").value;
 
-    const matchesStatus =
-        statusFilter === "all" || job.status === statusFilter;
 
-    return matchesSearch && matchesStatus;
+    // Search and filter jobs
+    let filteredJobs = workItems.filter(job => {
 
-});
+        const matchesSearch =
+            job.title.toLowerCase().includes(searchText) ||
+            job.client.toLowerCase().includes(searchText) ||
+            job.brand.toLowerCase().includes(searchText);
+
+        const matchesStatus =
+            statusFilter === "all" || job.status === statusFilter;
+
+        const matchesPriority =
+            priorityFilter === "all" || job.priority === priorityFilter;
+
+        return matchesSearch && matchesStatus && matchesPriority;
+
+    });
+
+
+    // Sort jobs by priority
+    const priorityOrder = {
+        urgent: 1,
+        high: 2,
+        normal: 3,
+        low: 4
+    };
+
+    if (sortFilter === "priority") {
+
+        filteredJobs.sort((a, b) => {
+            return priorityOrder[a.priority] - priorityOrder[b.priority];
+        });
+
+    }
+
+    // Sort by nearest due date
+    else if (sortFilter === "due-asc") {
+
+        filteredJobs.sort((a, b) => {
+            return a.due.localeCompare(b.due);
+        });
+
+    }
+
+    // Sort by latest due date
+    else if (sortFilter === "due-desc") {
+
+        filteredJobs.sort((a, b) => {
+            return b.due.localeCompare(a.due);
+        });
+
+    }
+
 
     // Show message if no jobs found
     if (filteredJobs.length === 0) {
 
-        jobsList.innerHTML = "<p>No jobs found.</p>";
+        jobsList.innerHTML =
+            '<p class="empty-message">No jobs found. Try changing your search or filters.</p>';
 
         return;
 
     }
 
-    // Display jobs
+
+    // Display job cards
     jobsList.innerHTML = filteredJobs.map(job => {
 
         return `
@@ -180,9 +222,17 @@ function renderJobs() {
 
                 <p>Brand: ${job.brand}</p>
 
-                <p>Status: ${job.status}</p>
+                <div class="job-badges">
 
-                <p>Priority: ${job.priority}</p>
+                    <span class="status-badge ${job.status}">
+                        ${job.status.replace("_", " ")}
+                    </span>
+
+                    <span class="priority-badge ${job.priority}">
+                        ${job.priority}
+                    </span>
+
+                </div>
 
                 <p>Due: ${job.due}</p>
 
@@ -194,12 +244,13 @@ function renderJobs() {
 }
 
 
-// Search jobs when user types
+// Search event
 document.getElementById("search-input").addEventListener("input", function() {
 
     renderJobs();
 
 });
+
 
 // Status filter event
 document.getElementById("status-filter").addEventListener("change", function() {
@@ -207,5 +258,75 @@ document.getElementById("status-filter").addEventListener("change", function() {
     renderJobs();
 
 });
+
+
+// Priority filter event
+document.getElementById("priority-filter").addEventListener("change", function() {
+
+    renderJobs();
+
+});
+
+
+// Sorting event
+document.getElementById("sort-filter").addEventListener("change", function() {
+
+    renderJobs();
+
+});
+
+
+// Light and dark mode
+const themeToggle = document.getElementById("theme-toggle");
+
+
+// Load saved theme
+const savedTheme = localStorage.getItem("workTrackerTheme");
+
+if (savedTheme === "dark") {
+
+    document.body.classList.add("dark-mode");
+
+}
+
+
+// Update button text
+function updateThemeButton() {
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        themeToggle.textContent = "☀️ Light Mode";
+
+    } else {
+
+        themeToggle.textContent = "🌙 Dark Mode";
+
+    }
+
+}
+
+updateThemeButton();
+
+
+// Toggle theme
+themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        localStorage.setItem("workTrackerTheme", "dark");
+
+    } else {
+
+        localStorage.setItem("workTrackerTheme", "light");
+
+    }
+
+    updateThemeButton();
+
+});
+
+
 // Start application
 loadData();
