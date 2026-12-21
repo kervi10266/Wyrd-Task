@@ -1,58 +1,93 @@
-# Frontend assignment: "What do I do first?"
+Work Tracker Dashboard
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+A responsive work management dashboard built to help teams manage projects, track job progress, and identify tasks that need immediate attention.
 
-![The starting screen](docs/starting-screen.png)
+1. The 3 Important Questions
 
-All names, clients and brands in this repo are made up.
+When someone opens the dashboard at 10 AM, they should be able to answer these three questions within 5 seconds:
 
-## Your task
+1. What needs my attention first?
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+The Needs Attention section highlights overdue and blocked jobs so users can quickly identify tasks that require immediate action.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+2. What is the current status of our work?
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+The statistics cards display total jobs, overdue jobs, blocked jobs, and jobs currently in progress.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+3. What should I work on next?
 
-**Time:** about 5 hours in total. Take up to 5 days.
+Users can search, filter, and sort jobs to quickly find the work that needs to be completed.
 
-**AI tools are allowed.** Add a short note on how you used them.
+2. Design Decisions
 
-## Run it
+- Highlighted overdue and blocked jobs to make important tasks noticeable.
+- Grouped key statistics into separate dashboard cards.
+- Added search functionality to find jobs by title, client, and brand.
+- Added status and priority filters.
+- Added sorting by priority and due date.
+- Used status and priority badges for better visibility.
+- Added light and dark themes.
+- Used rounded cards, subtle borders, and a clean layout.
+- Made the dashboard responsive for desktop and mobile screens.
 
-No install needed. From this folder:
+3. Features
 
-```bash
-python3 -m http.server 8000
-# or: npx serve .
-```
+- Dashboard statistics
+- Needs Attention section
+- All Jobs listing
+- Search jobs
+- Filter by status
+- Filter by priority
+- Sort by priority and due date
+- Light and dark mode toggle
+- Responsive design
+- Empty search results message
+- JSON data integration
+- Supports normal, empty, and overloaded (5x dataset) states
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+4. Technologies Used
 
-## The data
+- HTML5
+- CSS3
+- JavaScript
+- JSON
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
+5. Project Structure
 
-You may add fields if your design needs them; say which and why.
+work-tracker/
+│
+├── data/
+│   ├── work-items.json
+│   └── people-and-clients.json
+│
+├── index.html
+├── style.css
+└── script.js
 
-## How to submit
+6. How to Run Locally
 
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
+1. Clone the repository.
+2. Open the project folder in VS Code.
+3. Run this command in the terminal:
 
-## What we look at
+python -m http.server 8000
 
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+4. Open your browser and visit:
+
+http://localhost:8000
+
+7. Data Handling & Testing
+
+- Loads actual job information from the provided JSON data.
+- Calculates dashboard statistics dynamically.
+- Search, filters, and sorting work with the loaded dataset.
+- Tested with normal and expanded datasets containing 5x the original jobs.
+- Displays an appropriate message when no matching jobs are found.
+
+8. Project Goal
+
+The main goal of this dashboard is to make daily work management easier by highlighting important tasks, reducing information overload, and helping users understand project progress quickly.
+
+---
+
+Developed using HTML, CSS & JavaScript.
